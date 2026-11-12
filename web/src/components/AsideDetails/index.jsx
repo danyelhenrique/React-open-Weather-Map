@@ -3,7 +3,7 @@ import PropType from 'prop-types';
 
 import { WiHumidity, WiThermometer, WiStrongWind } from 'react-icons/wi';
 
-import { Animated } from 'react-animated-css';
+import { Animated } from '../Animated';
 
 import { MdBeachAccess } from 'react-icons/md';
 
@@ -27,7 +27,6 @@ export default function Aside({ delay }) {
         return (
             <Animated
                 animationIn="slideInRight"
-                animationOut="bounce"
                 animationInDelay={delay}
             >
                 <Container>

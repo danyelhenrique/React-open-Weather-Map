@@ -1,7 +1,7 @@
 import React, { useContext, useCallback } from 'react';
 import PropType from 'prop-types';
 
-import { Animated } from 'react-animated-css';
+import { Animated } from '../Animated';
 
 import Loading from '../Loading';
 
@@ -59,7 +59,6 @@ export default function WeatherWeek({ delay }) {
     return (
         <Animated
             animationIn="bounceInLeft"
-            animationOut="fadeOut"
             animationInDelay={delay}
         >
             <Container>{RenderWeather()}</Container>

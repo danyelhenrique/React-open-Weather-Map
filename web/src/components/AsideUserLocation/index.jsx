@@ -1,6 +1,6 @@
 import React, { useContext, useCallback } from 'react';
 
-import { Animated } from 'react-animated-css';
+import { Animated } from '../Animated';
 
 import PropType from 'prop-types';
 
@@ -23,7 +23,6 @@ export default function AsideUserLocation({ delay }) {
         return (
             <Animated
                 animationIn="slideInLeft"
-                animationOut="bounce"
                 animationInDelay={delay}
             >
                 <Container>
