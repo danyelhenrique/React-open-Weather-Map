@@ -1,10 +1,8 @@
-import React from 'react';
 import GlobalStyle, { Container } from './Global/styles';
-
 import MainContainer from './components/Main';
 import { ApiProviders } from './providers';
 
-function App() {
+export default function App() {
     return (
         <ApiProviders>
             <Container>
@@ -14,5 +12,3 @@ function App() {
         </ApiProviders>
     );
 }
-
-export default App;

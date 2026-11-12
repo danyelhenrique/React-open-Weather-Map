@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc -p . && vite build",
+    "typecheck": "tsc -p .",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -17,7 +18,10 @@
     "styled-components": "^6.1.19"
   },
   "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.1.0",
+    "typescript": "^5.9.3",
     "vite": "^7.2.0"
   }
 }
