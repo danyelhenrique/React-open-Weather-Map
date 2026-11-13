@@ -1,14 +1,14 @@
 import GlobalStyle, { Container } from './Global/styles';
 import MainContainer from './components/Main';
-import { ApiProviders } from './providers';
+import { WeatherProvider } from './providers/WeatherProvider';
 
 export default function App() {
     return (
-        <ApiProviders>
+        <WeatherProvider>
             <Container>
                 <GlobalStyle />
                 <MainContainer />
             </Container>
-        </ApiProviders>
+        </WeatherProvider>
     );
 }

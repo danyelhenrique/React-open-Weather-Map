@@ -51,7 +51,7 @@ export const Input = styled.input.attrs({
 
     outline: 0;
 
-    ::placeholder {
+    &::placeholder {
         font-family: Arial, Helvetica, sans-serif;
         color: rgba(0, 0, 0, 0.5);
         font-weight: 500;
@@ -59,8 +59,8 @@ export const Input = styled.input.attrs({
     }
 `;
 
-export const Button = styled.button.attrs(props => ({
-    disabled: props.load,
+export const Button = styled.button.attrs<{ $loading: boolean }>(props => ({
+    disabled: props.$loading,
 }))`
     border-radius: 0px 25px 25px 0px;
     border: 0;
@@ -89,7 +89,7 @@ export const Button = styled.button.attrs(props => ({
     }
 
     ${props =>
-        props.load &&
+        props.$loading &&
         css`
             svg {
                 animation: ${rotate} 2s linear infinite;

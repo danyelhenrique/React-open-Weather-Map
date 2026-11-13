@@ -17,10 +17,12 @@ const animations = {
     `,
 };
 
+type AnimationName = 'slideInLeft' | 'slideInRight' | 'bounceInLeft';
+
 /** Lightweight replacement for react-animated-css (not React 19 compatible). */
 const Animated = styled.div.withConfig({
-    shouldForwardProp: prop => !['animationIn', 'animationInDelay'].includes(prop),
-})`
+    shouldForwardProp: (prop: string) => !['animationIn', 'animationInDelay'].includes(prop),
+})<{ animationIn?: AnimationName; animationInDelay?: number }>`
     ${({ animationIn = 'slideInLeft', animationInDelay = 0 }) => css`
         animation: ${animations[animationIn]} 0.8s ease-out both;
         animation-delay: ${animationInDelay}ms;
