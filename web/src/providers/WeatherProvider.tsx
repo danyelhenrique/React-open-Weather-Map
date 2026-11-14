@@ -1,4 +1,13 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+    createContext,
+    useCallback,
+    useContext,
+    useEffect,
+    useMemo,
+    useRef,
+    useState,
+    type ReactNode,
+} from 'react';
 
 import { fetchForecast, WeatherError } from '../services/openweather';
 import type { Forecast, Location } from '../services/types';
@@ -57,6 +66,7 @@ export function WeatherProvider({ children }: { children: ReactNode }) {
     return <WeatherContext.Provider value={value}>{children}</WeatherContext.Provider>;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- hook is colocated with its provider
 export function useWeather(): WeatherContextValue {
     const ctx = useContext(WeatherContext);
     if (!ctx) throw new Error('useWeather must be used inside <WeatherProvider>');

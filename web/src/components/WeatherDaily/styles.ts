@@ -15,7 +15,8 @@ export const Container = styled.div`
     border-radius: 5px;
     padding: 10px;
 
-    box-shadow: 10px 10px 20px 0px rgba(0, 0, 0, 0.75),
+    box-shadow:
+        10px 10px 20px 0px rgba(0, 0, 0, 0.75),
         1px 1px 1px 1px rgba(0, 0, 0, 0.75);
 
     background: rgba(0, 0, 0, 0.2);

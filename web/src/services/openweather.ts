@@ -33,17 +33,29 @@ function locationParams(location: Location): Record<string, string> {
         : { lat: String(location.lat), lon: String(location.lon) };
 }
 
-async function getJson<T>(path: string, params: Record<string, string>, apiKey: string, signal?: AbortSignal): Promise<T> {
+async function getJson<T>(
+    path: string,
+    params: Record<string, string>,
+    apiKey: string,
+    signal?: AbortSignal,
+): Promise<T> {
     const url = new URL(`${BASE_URL}/${path}`);
     url.search = new URLSearchParams({ ...params, units: 'metric', appid: apiKey }).toString();
     const res = await fetch(url, { signal });
     if (!res.ok) {
-        throw new WeatherError(res.status === 404 ? 'City not found' : `OpenWeather error ${res.status}`, res.status);
+        throw new WeatherError(
+            res.status === 404 ? 'City not found' : `OpenWeather error ${res.status}`,
+            res.status,
+        );
     }
     return (await res.json()) as T;
 }
 
-export async function fetchForecast(location: Location, apiKey: string, signal?: AbortSignal): Promise<Forecast> {
+export async function fetchForecast(
+    location: Location,
+    apiKey: string,
+    signal?: AbortSignal,
+): Promise<Forecast> {
     const params = locationParams(location);
     const [current, forecast] = await Promise.all([
         getJson<OwmCurrent>('weather', params, apiKey, signal),
