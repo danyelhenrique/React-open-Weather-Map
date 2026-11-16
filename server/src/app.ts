@@ -4,15 +4,24 @@ import { logger } from 'hono/logger';
 import { secureHeaders } from 'hono/secure-headers';
 
 import type { Config } from './config.js';
+import { weatherRoutes } from './routes/weather.js';
+import { createWeatherService, type WeatherService } from './weather/service.js';
 
-export function createApp(config: Config) {
+export interface AppDeps {
+    weather?: WeatherService;
+}
+
+export function createApp(config: Config, deps: AppDeps = {}) {
     const app = new Hono();
+    const weather = deps.weather ?? createWeatherService(config.OPENWEATHER_API_KEY);
 
     app.use('*', logger());
     app.use('*', secureHeaders());
     app.use('/api/*', cors({ origin: config.CORS_ORIGIN }));
 
     app.get('/api/health', c => c.json({ status: 'ok', uptime: process.uptime() }));
+
+    app.route('/api/weather', weatherRoutes(weather));
 
     app.notFound(c => c.json({ error: 'Not found' }, 404));
     app.onError((err, c) => {
