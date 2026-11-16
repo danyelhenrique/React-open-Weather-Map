@@ -1,0 +1,18 @@
+import { z } from 'zod';
+
+const EnvSchema = z.object({
+    PORT: z.coerce.number().int().positive().default(8787),
+    CORS_ORIGIN: z.string().default('http://localhost:5173'),
+    OPENWEATHER_API_KEY: z.string().optional(),
+    DATA_DIR: z.string().default('./data'),
+});
+
+export type Config = z.infer<typeof EnvSchema>;
+
+export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
+    const parsed = EnvSchema.safeParse(env);
+    if (!parsed.success) {
+        throw new Error(`Invalid environment:\n${z.prettifyError(parsed.error)}`);
+    }
+    return parsed.data;
+}
