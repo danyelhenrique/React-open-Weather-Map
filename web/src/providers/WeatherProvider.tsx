@@ -9,11 +9,10 @@ import {
     type ReactNode,
 } from 'react';
 
-import { fetchForecast, WeatherError } from '../services/openweather';
+import { ApiError, fetchForecast } from '../services/api';
 import type { Forecast, Location } from '../services/types';
 
 const DEFAULT_LOCATION: Location = { city: 'Rio de Janeiro' };
-const API_KEY = import.meta.env.VITE_OPENWEATHER_API_KEY ?? '';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
@@ -38,13 +37,13 @@ export function WeatherProvider({ children }: { children: ReactNode }) {
         inflight.current = controller;
         setStatus('loading');
         try {
-            const data = await fetchForecast(location, API_KEY, controller.signal);
+            const data = await fetchForecast(location, controller.signal);
             setForecast(data);
             setError(undefined);
             setStatus('success');
         } catch (err) {
             if (controller.signal.aborted) return;
-            setError(err instanceof WeatherError ? err.message : 'Could not load the forecast');
+            setError(err instanceof ApiError ? err.message : 'Could not load the forecast');
             setStatus('error');
         }
     }, []);
