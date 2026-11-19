@@ -5,6 +5,8 @@ const EnvSchema = z.object({
     CORS_ORIGIN: z.string().default('http://localhost:5173'),
     OPENWEATHER_API_KEY: z.string().optional(),
     DATA_DIR: z.string().default('./data'),
+    EMBEDDINGS_PROVIDER: z.enum(['local', 'voyage', 'hashing']).default('local'),
+    VOYAGE_API_KEY: z.string().optional(),
 });
 
 export type Config = z.infer<typeof EnvSchema>;
