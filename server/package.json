@@ -21,7 +21,9 @@
   "dependencies": {
     "@hono/node-server": "^2.1.11",
     "@huggingface/transformers": "^4.3.2",
+    "@mozilla/readability": "^0.6.0",
     "hono": "^5.0.0",
+    "linkedom": "^0.18.15",
     "unpdf": "^3.0.0",
     "zod": "^4.6.7"
   }
