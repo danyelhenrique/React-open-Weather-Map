@@ -20,6 +20,8 @@ export interface SearchOptions {
 export class KnowledgeBase {
     private readonly bm25 = new Bm25Index();
     private readonly byId = new Map<string, StoredChunk>();
+    /** Serializes writes so concurrent uploads never interleave index saves. */
+    private writes: Promise<unknown> = Promise.resolve();
 
     constructor(
         private readonly embedder: Embedder,
@@ -55,7 +57,21 @@ export class KnowledgeBase {
         return this.store.getDocument(id);
     }
 
-    async ingest(doc: ParsedDocument): Promise<DocumentMeta> {
+    private exclusive<T>(fn: () => Promise<T>): Promise<T> {
+        const run = this.writes.then(fn, fn);
+        this.writes = run.catch(() => undefined);
+        return run;
+    }
+
+    ingest(doc: ParsedDocument): Promise<DocumentMeta> {
+        return this.exclusive(() => this.ingestNow(doc));
+    }
+
+    remove(docId: string): Promise<boolean> {
+        return this.exclusive(() => this.removeNow(docId));
+    }
+
+    private async ingestNow(doc: ParsedDocument): Promise<DocumentMeta> {
         const pieces = chunkDocument(doc, this.chunkOptions);
         if (pieces.length === 0) throw new Error('Document has no text to index');
 
@@ -90,7 +106,7 @@ export class KnowledgeBase {
         return meta;
     }
 
-    async remove(docId: string): Promise<boolean> {
+    private async removeNow(docId: string): Promise<boolean> {
         const chunkIds = this.store
             .allChunks()
             .filter(c => c.docId === docId)
