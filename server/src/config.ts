@@ -7,6 +7,9 @@ const EnvSchema = z.object({
     DATA_DIR: z.string().default('./data'),
     EMBEDDINGS_PROVIDER: z.enum(['local', 'voyage', 'hashing']).default('local'),
     VOYAGE_API_KEY: z.string().optional(),
+    ANTHROPIC_MODEL: z.string().default('claude-opus-5-5'),
+    AGENT_EFFORT: z.enum(['low', 'medium', 'high', 'xhigh', 'max']).default('medium'),
+    AGENT_MAX_STEPS: z.coerce.number().int().min(1).max(20).default(8),
 });
 
 export type Config = z.infer<typeof EnvSchema>;

@@ -19,6 +19,7 @@
     "vitest": "^4.1.12"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "@hono/node-server": "^2.1.11",
     "@huggingface/transformers": "^4.3.2",
     "@mozilla/readability": "^0.6.0",
