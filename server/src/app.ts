@@ -1,9 +1,14 @@
+import type Anthropic from '@anthropic-ai/sdk';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
 import { secureHeaders } from 'hono/secure-headers';
 
+import { agentSettings, createAnthropicClient } from './agent/client.js';
+import { listDocumentsTool, searchDocumentsTool } from './agent/tools/knowledge.js';
+import { weatherTool } from './agent/tools/weather.js';
 import type { Config } from './config.js';
+import { chatRoutes } from './routes/chat.js';
 import type { KnowledgeBase } from './rag/knowledge-base.js';
 import { documentRoutes, searchRoutes } from './routes/documents.js';
 import { weatherRoutes } from './routes/weather.js';
@@ -12,6 +17,7 @@ import { createWeatherService, type WeatherService } from './weather/service.js'
 export interface AppDeps {
     knowledgeBase: KnowledgeBase;
     weather?: WeatherService;
+    anthropic?: Anthropic;
 }
 
 export function createApp(config: Config, deps: AppDeps) {
@@ -27,6 +33,18 @@ export function createApp(config: Config, deps: AppDeps) {
     app.route('/api/weather', weatherRoutes(weather));
     app.route('/api/documents', documentRoutes(deps.knowledgeBase));
     app.route('/api/search', searchRoutes(deps.knowledgeBase));
+    app.route(
+        '/api/chat',
+        chatRoutes({
+            client: deps.anthropic ?? createAnthropicClient(),
+            settings: agentSettings(config),
+            tools: [
+                weatherTool(weather),
+                searchDocumentsTool(deps.knowledgeBase),
+                listDocumentsTool(deps.knowledgeBase),
+            ],
+        }),
+    );
 
     app.notFound(c => c.json({ error: 'Not found' }, 404));
     app.onError((err, c) => {
