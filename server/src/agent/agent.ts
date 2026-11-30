@@ -4,6 +4,7 @@ import { FALLBACK_BETA, type AgentSettings } from './client.js';
 import type { AgentEvent, AnswerSegment, ChatMessage, Usage } from './events.js';
 import { SYSTEM_PROMPT } from './prompts.js';
 import { toApiTool, type AgentTool, type ToolOutput } from './tools/types.js';
+import { serverToolEvents } from './tools/web-search.js';
 
 type BetaMessage = Anthropic.Beta.BetaMessage;
 type BetaMessageParam = Anthropic.Beta.BetaMessageParam;
@@ -117,6 +118,7 @@ export async function runAgent({
         usage.outputTokens += message.usage.output_tokens;
         usage.cacheReadTokens += message.usage.cache_read_input_tokens ?? 0;
 
+        serverToolEvents(message).forEach(emit);
         const segments = toSegments(message);
         if (segments.length) emit({ type: 'text_done', segments });
 

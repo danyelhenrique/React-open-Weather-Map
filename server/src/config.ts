@@ -9,6 +9,10 @@ const EnvSchema = z.object({
     VOYAGE_API_KEY: z.string().optional(),
     ANTHROPIC_MODEL: z.string().default('claude-opus-5-5'),
     AGENT_EFFORT: z.enum(['low', 'medium', 'high', 'xhigh', 'max']).default('medium'),
+    ENABLE_WEB_SEARCH: z
+        .enum(['true', 'false'])
+        .default('false')
+        .transform(v => v === 'true'),
     AGENT_MAX_STEPS: z.coerce.number().int().min(1).max(20).default(8),
 });
 

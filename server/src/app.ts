@@ -7,6 +7,7 @@ import { secureHeaders } from 'hono/secure-headers';
 import { agentSettings, createAnthropicClient } from './agent/client.js';
 import { listDocumentsTool, searchDocumentsTool } from './agent/tools/knowledge.js';
 import { weatherTool } from './agent/tools/weather.js';
+import { webSearchTool } from './agent/tools/web-search.js';
 import type { Config } from './config.js';
 import { chatRoutes } from './routes/chat.js';
 import type { KnowledgeBase } from './rag/knowledge-base.js';
@@ -43,6 +44,7 @@ export function createApp(config: Config, deps: AppDeps) {
                 searchDocumentsTool(deps.knowledgeBase),
                 listDocumentsTool(deps.knowledgeBase),
             ],
+            serverTools: config.ENABLE_WEB_SEARCH ? [webSearchTool()] : [],
         }),
     );
 
