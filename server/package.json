@@ -9,7 +9,8 @@
     "build": "tsc -p tsconfig.build.json",
     "start": "node --env-file-if-exists=../.env dist/index.js",
     "typecheck": "tsc -p .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "mcp": "tsx --env-file-if-exists=../.env src/mcp/stdio.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
@@ -22,6 +23,7 @@
     "@anthropic-ai/sdk": "^1.18.0",
     "@hono/node-server": "^2.1.11",
     "@huggingface/transformers": "^4.3.2",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@mozilla/readability": "^0.6.0",
     "hono": "^5.0.0",
     "linkedom": "^0.18.15",
