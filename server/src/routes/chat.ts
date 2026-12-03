@@ -31,8 +31,14 @@ export function chatRoutes(deps: ChatDeps) {
         return streamSSE(c, async stream => {
             const controller = new AbortController();
             stream.onAbort(() => controller.abort());
-            const send = (event: AgentEvent) =>
-                void stream.writeSSE({ event: event.type, data: JSON.stringify(event) });
+            // emit() is synchronous; chain the writes so they stay ordered and are all
+            // flushed before the stream closes.
+            let writes = Promise.resolve();
+            const send = (event: AgentEvent) => {
+                writes = writes.then(() =>
+                    stream.writeSSE({ event: event.type, data: JSON.stringify(event) }),
+                );
+            };
             try {
                 await runAgent({
                     ...deps,
@@ -44,6 +50,8 @@ export function chatRoutes(deps: ChatDeps) {
                 if (controller.signal.aborted) return;
                 console.error('[chat]', err);
                 send({ type: 'error', message: describeError(err) });
+            } finally {
+                await writes.catch(() => undefined);
             }
         });
     });
