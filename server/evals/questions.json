@@ -1,0 +1,53 @@
+[
+  { "q": "What is the heat index?", "doc": "Heat Safety Guide", "expect": "relative humidity" },
+  {
+    "q": "Quais são os sinais de insolação (heat stroke)?",
+    "doc": "Heat Safety Guide",
+    "expect": "confusion"
+  },
+  {
+    "q": "Which people are most at risk during extreme heat?",
+    "doc": "Heat Safety Guide",
+    "expect": "vulnerable"
+  },
+  {
+    "q": "How much moving water can carry a car away?",
+    "doc": "Flood Preparedness",
+    "expect": "30 centimetres"
+  },
+  { "q": "What should go in an emergency kit?", "doc": "Flood Preparedness", "expect": "flashlight" },
+  { "q": "Is floodwater safe to touch after a flood?", "doc": "Flood Preparedness", "expect": "sewage" },
+  {
+    "q": "What UV index value counts as very high?",
+    "doc": "Understanding the UV Index",
+    "expect": "8 to 10"
+  },
+  { "q": "Can I get sunburned on a cloudy day?", "doc": "Understanding the UV Index", "expect": "80 %" },
+  {
+    "q": "Which SPF should I use and how often should I reapply?",
+    "doc": "Understanding the UV Index",
+    "expect": "every two hours"
+  },
+  {
+    "q": "What does La Niña do to southern Brazil?",
+    "doc": "El Niño and La Niña",
+    "expect": "drought in southern Brazil"
+  },
+  { "q": "When do forecasters declare an El Niño?", "doc": "El Niño and La Niña", "expect": "Niño 3.4" },
+  { "q": "How long does an ENSO event last?", "doc": "El Niño and La Niña", "expect": "9 to 12 months" },
+  {
+    "q": "Why are coffee farms in Minas Gerais worried about cold nights?",
+    "doc": "Frost and Agriculture",
+    "expect": "black frost"
+  },
+  {
+    "q": "How can farmers protect crops from frost?",
+    "doc": "Frost and Agriculture",
+    "expect": "irrigating"
+  },
+  {
+    "q": "At what temperature are frost warnings issued?",
+    "doc": "Frost and Agriculture",
+    "expect": "below 3 °C"
+  }
+]

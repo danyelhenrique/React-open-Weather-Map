@@ -10,6 +10,7 @@
     "start": "node --env-file-if-exists=../.env dist/index.js",
     "typecheck": "tsc -p .",
     "test": "vitest run",
+    "eval": "tsx --env-file-if-exists=../.env evals/run.ts",
     "mcp": "tsx --env-file-if-exists=../.env src/mcp/stdio.ts"
   },
   "devDependencies": {
