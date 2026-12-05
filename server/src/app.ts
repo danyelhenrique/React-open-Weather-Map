@@ -1,4 +1,7 @@
+import path from 'node:path';
+
 import type Anthropic from '@anthropic-ai/sdk';
+import { serveStatic } from '@hono/node-server/serve-static';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
@@ -47,6 +50,15 @@ export function createApp(config: Config, deps: AppDeps) {
             serverTools: config.ENABLE_WEB_SEARCH ? [webSearchTool()] : [],
         }),
     );
+
+    if (config.STATIC_DIR) {
+        // Production: serve the built SPA and fall back to index.html for client-side routes.
+        const root = path.relative(process.cwd(), path.resolve(config.STATIC_DIR));
+        const spa = serveStatic({ root });
+        const index = serveStatic({ path: path.join(root, 'index.html') });
+        app.get('*', async (c, next) => (c.req.path.startsWith('/api/') ? next() : spa(c, next)));
+        app.get('*', async (c, next) => (c.req.path.startsWith('/api/') ? next() : index(c, next)));
+    }
 
     app.notFound(c => c.json({ error: 'Not found' }, 404));
     app.onError((err, c) => {

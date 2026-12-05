@@ -24,3 +24,23 @@ describe('app', async () => {
         expect(await res.json()).toEqual({ documents: [] });
     });
 });
+
+describe('static hosting', async () => {
+    const { mkdtemp, writeFile } = await import('node:fs/promises');
+    const { tmpdir } = await import('node:os');
+    const path = await import('node:path');
+    const dir = await mkdtemp(path.join(tmpdir(), 'web-'));
+    await writeFile(path.join(dir, 'index.html'), '<!doctype html><div id="root"></div>');
+    const app = createApp(loadConfig({ STATIC_DIR: dir }), {
+        knowledgeBase: await KnowledgeBase.open(new HashingEmbedder()),
+    });
+
+    it('serves the SPA for client routes but keeps API 404s as JSON', async () => {
+        const page = await app.request('/some/client/route');
+        expect(page.status).toBe(200);
+        expect(await page.text()).toContain('id="root"');
+        const api = await app.request('/api/missing');
+        expect(api.status).toBe(404);
+        expect(await api.json()).toEqual({ error: 'Not found' });
+    });
+});

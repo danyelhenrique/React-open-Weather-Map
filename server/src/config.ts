@@ -5,6 +5,8 @@ const EnvSchema = z.object({
     CORS_ORIGIN: z.string().default('http://localhost:5173'),
     OPENWEATHER_API_KEY: z.string().optional(),
     DATA_DIR: z.string().default('./data'),
+    /** Built frontend to serve (production). Unset in development, where Vite serves it. */
+    STATIC_DIR: z.string().optional(),
     EMBEDDINGS_PROVIDER: z.enum(['local', 'voyage', 'hashing']).default('local'),
     VOYAGE_API_KEY: z.string().optional(),
     ANTHROPIC_MODEL: z.string().default('claude-opus-5-5'),
