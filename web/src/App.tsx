@@ -1,5 +1,5 @@
 import GlobalStyle, { Container } from './Global/styles';
-import AssistantPanel from './assistant/AssistantPanel';
+import Assistant from './assistant/Assistant';
 import MainContainer from './components/Main';
 import { WeatherProvider } from './providers/WeatherProvider';
 
@@ -9,7 +9,7 @@ export default function App() {
             <Container>
                 <GlobalStyle />
                 <MainContainer />
-                <AssistantPanel />
+                <Assistant />
             </Container>
         </WeatherProvider>
     );

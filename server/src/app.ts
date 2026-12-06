@@ -12,6 +12,7 @@ import { listDocumentsTool, searchDocumentsTool } from './agent/tools/knowledge.
 import { weatherTool } from './agent/tools/weather.js';
 import { webSearchTool } from './agent/tools/web-search.js';
 import type { Config } from './config.js';
+import { rateLimit } from './lib/rate-limit.js';
 import { chatRoutes } from './routes/chat.js';
 import type { KnowledgeBase } from './rag/knowledge-base.js';
 import { documentRoutes, searchRoutes } from './routes/documents.js';
@@ -31,6 +32,10 @@ export function createApp(config: Config, deps: AppDeps) {
     app.use('*', logger());
     app.use('*', secureHeaders());
     app.use('/api/*', cors({ origin: config.CORS_ORIGIN }));
+
+    // The expensive endpoints: model calls and embedding work (the wildcard also covers /api/documents).
+    app.post('/api/chat', rateLimit({ limit: config.CHAT_RATE_LIMIT, windowMs: 60_000 }));
+    app.post('/api/documents/*', rateLimit({ limit: 20, windowMs: 60_000 }));
 
     app.get('/api/health', c => c.json({ status: 'ok', uptime: process.uptime() }));
 

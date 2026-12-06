@@ -3,26 +3,17 @@ import { MdAutoAwesome, MdClose, MdDeleteSweep } from 'react-icons/md';
 
 import ChatView from './ChatView';
 import DocumentsView from './DocumentsView';
-import { Drawer, Header, IconButton, Launcher, Tab, Tabs } from './styles';
+import { Drawer, Header, IconButton, Tab, Tabs } from './styles';
 import { useChat } from './useChat';
 
 type View = 'chat' | 'documents';
 
-export default function AssistantPanel() {
-    const [open, setOpen] = useState(false);
+export default function AssistantPanel({ open, onClose }: { open: boolean; onClose: () => void }) {
     const [view, setView] = useState<View>('chat');
     const chat = useChat();
 
-    if (!open) {
-        return (
-            <Launcher type="button" onClick={() => setOpen(true)}>
-                <MdAutoAwesome /> Ask Nimbus
-            </Launcher>
-        );
-    }
-
     return (
-        <Drawer aria-label="AI assistant">
+        <Drawer aria-label="AI assistant" hidden={!open}>
             <Header>
                 <MdAutoAwesome />
                 <h2>Nimbus</h2>
@@ -31,7 +22,7 @@ export default function AssistantPanel() {
                         <MdDeleteSweep />
                     </IconButton>
                 )}
-                <IconButton type="button" aria-label="Close assistant" onClick={() => setOpen(false)}>
+                <IconButton type="button" aria-label="Close assistant" onClick={onClose}>
                     <MdClose />
                 </IconButton>
             </Header>

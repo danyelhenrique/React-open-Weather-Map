@@ -52,6 +52,10 @@ export const Drawer = styled.aside`
     box-shadow: -10px 0 40px rgba(0, 0, 0, 0.3);
     animation: ${slideIn} 0.25s ease-out;
 
+    &[hidden] {
+        display: none;
+    }
+
     * {
         color: #0f172a;
     }

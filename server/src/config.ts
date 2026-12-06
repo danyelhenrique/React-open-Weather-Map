@@ -15,6 +15,8 @@ const EnvSchema = z.object({
         .enum(['true', 'false'])
         .default('false')
         .transform(v => v === 'true'),
+    /** Chat requests per minute per IP. */
+    CHAT_RATE_LIMIT: z.coerce.number().int().positive().default(15),
     AGENT_MAX_STEPS: z.coerce.number().int().min(1).max(20).default(8),
 });
 
