@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 import { devicesMax, devicesMin } from '../../Global/breakPoints';
 
-import background from '../../assets/12.jpg';
+import background from '../../assets/background.jpg';
 
 export const MainContainer = styled.main`
     width: 100%;
