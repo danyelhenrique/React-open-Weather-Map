@@ -8,6 +8,30 @@ live forecasts with the PDFs and web pages you give it, and cites the exact pass
 > pipeline de RAG (PDF/URL → chunks → embeddings + BM25 → fusão RRF) e um agente Claude com tools,
 > citações nativas, streaming via SSE, servidor MCP, avaliação de retrieval, testes e CI.
 
+## Screenshots
+
+> The forecast and the assistant's answer in these screenshots are sample data for demonstration. The
+> documents tab and the cited passages come from the real index (the sample corpus plus a PDF).
+
+**Nimbus answering with live tool calls and cited sources**
+
+![Assistant answering a question with a forecast tool call, a document search and numbered citations](docs/screenshots/assistant-chat.jpg)
+
+**Documents tab: drag-and-drop PDFs or add a URL**
+
+![Documents tab listing indexed PDFs and guides](docs/screenshots/assistant-documents.jpg)
+
+**Weather dashboard**
+
+![Weather dashboard with current conditions and a 5-day forecast](docs/screenshots/dashboard.jpg)
+
+**Mobile**
+
+<p>
+  <img src="docs/screenshots/mobile.jpg" alt="Dashboard on a phone" width="260" />
+  <img src="docs/screenshots/mobile-assistant.jpg" alt="Assistant on a phone" width="260" />
+</p>
+
 ## What it shows
 
 | Area              | What is implemented                                                                                                                                                                                                                                             |
