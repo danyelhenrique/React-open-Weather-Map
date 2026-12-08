@@ -92,6 +92,8 @@ const Item = styled.li`
     }
 `;
 
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
 const ACCEPT = '.pdf,.txt,.md,application/pdf,text/plain,text/markdown';
 
 function iconFor(doc: DocumentMeta) {
@@ -205,8 +207,8 @@ export default function DocumentsView() {
                             <small>
                                 {doc.source.type === 'url'
                                     ? new URL(doc.source.url).hostname
-                                    : `${doc.pageCount} pages`}{' '}
-                                · {doc.chunkCount} chunks
+                                    : plural(doc.pageCount, 'page')}{' '}
+                                · {plural(doc.chunkCount, 'chunk')}
                             </small>
                         </div>
                         <IconButton

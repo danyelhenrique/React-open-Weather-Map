@@ -14,7 +14,7 @@ export const Launcher = styled.button`
     position: fixed;
     right: 24px;
     bottom: 24px;
-    z-index: 20;
+    z-index: 1000;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -44,7 +44,7 @@ export const Launcher = styled.button`
 export const Drawer = styled.aside`
     position: fixed;
     inset: 0 0 0 auto;
-    z-index: 30;
+    z-index: 1001;
     width: min(460px, 100vw);
     display: flex;
     flex-direction: column;
@@ -154,7 +154,11 @@ export const Bubble = styled.div<{ $role: 'user' | 'assistant' }>`
                   border: 1px solid #e2e8f0;
               `}
 
-    p + p, ul, ol {
+    p + p,
+    ul,
+    ol,
+    ul + p,
+    ol + p {
         margin-top: 8px;
     }
     ul,
